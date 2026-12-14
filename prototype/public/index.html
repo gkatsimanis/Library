@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Βιβλιοθήκη</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+
+  <style>
+    #library-map { height: 320px; }
+  </style>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
+</head>
+
+<body>
+  <section class="hero" style="background-color: #6f81a6;">
+  <div class="hero-body">
+    <p class="title" style="color: #ffffff;">Βιβλιοθήκη</p>
+    <p class="subtitle" style="color: #e8eef2;">
+      Πληροφορίες · Εγγραφή · Σύνδεση
+    </p>
+  </div>
+</section>
+
+<img
+  src="assets/images/library.jpg"
+  alt="Εσωτερικός χώρος βιβλιοθήκης"
+  class="library-photo"
+>
+
+  <main class="container py-5 px-3">
+    <section class="box">
+      <h1 class="title is-4">Η βιβλιοθήκη</h1>
+      <p>Καλώς ήρθατε στη Βιβλιοθήκη.</p>
+      <p class="mt-2">
+        <strong>Διεύθυνση:</strong> Ακαδημίας 42, Αθήνα
+      </p>
+    </section>
+
+    <section class="box">
+      <h2 class="title is-4">Τοποθεσία</h2>
+      <div id="library-map">
+        <p id="map-message" class="p-3" role="status">Φόρτωση χάρτη…</p>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="column">
+        <div class="box">
+          <h2 class="title is-4">Εγγραφή</h2>
+
+          <form id="register-form">
+            <div class="field">
+              <label class="label" for="full_name">Ονοματεπώνυμο</label>
+              <input class="input" id="full_name" name="full_name"
+                     minlength="2" maxlength="120" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="register-email">Email</label>
+              <input class="input" type="email" id="register-email" name="email"
+                     maxlength="190" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="register-password">Password</label>
+              <input class="input" type="password" id="register-password"
+                     name="password" minlength="12" maxlength="72"
+                     autocomplete="new-password" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="role_id">Ρόλος</label>
+              <div class="select is-fullwidth">
+                <select id="role_id" name="role_id" required>
+                  <option value="">Επίλεξε ρόλο</option>
+                  <option value="1">Μέλος</option>
+                  <option value="2">Βιβλιοθηκονόμος</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="registration_code">Ειδικός κωδικός</label>
+              <input class="input" type="password" id="registration_code"
+                     name="registration_code" required>
+            </div>
+
+            <button class="button is-link" id="register-button" type="submit">
+              Εγγραφή
+            </button>
+          </form>
+
+          <p id="register-result" class="notification is-hidden mt-3"
+             role="status"></p>
+        </div>
+      </section>
+
+      <section class="column">
+        <div class="box">
+          <h2 class="title is-4">Σύνδεση</h2>
+
+          <form id="login-form">
+            <div class="field">
+              <label class="label" for="login-email">Email</label>
+              <input class="input" type="email" id="login-email" name="email"
+                     autocomplete="username" required>
+            </div>
+
+            <div class="field">
+              <label class="label" for="login-password">Password</label>
+              <input class="input" type="password" id="login-password"
+                     name="password" autocomplete="current-password" required>
+            </div>
+
+            <button class="button is-link is-light" type="submit">Σύνδεση</button>
+          </form>
+
+          <p id="login-result" class="notification is-hidden mt-3"
+             role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener('load', function () {
+      const position = [37.9801229, 23.7357614];
+      const mapMessage = document.getElementById('map-message');
+
+      if (!window.L) {
+        mapMessage.textContent = 'Ο χάρτης δεν φορτώθηκε.';
+        return;
+      }
+
+      const map = L.map('library-map').setView(position, 16);
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      L.marker(position)
+        .addTo(map)
+        .bindPopup('Δημοτική Βιβλιοθήκη<br>Ακαδημίας 42, Αθήνα');
+
+      mapMessage.remove();
+    });
+  </script>
+</body>
+</html>

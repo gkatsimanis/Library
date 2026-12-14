@@ -1,0 +1,176 @@
+:root {
+    color-scheme: light;
+}
+
+body.library-app {
+    min-height: 100vh;
+    background: #f2f6fa;
+    color: #1e293b;
+}
+
+.library-app .navbar.is-dark {
+    background-color: #173f5f;
+}
+
+.library-app .navbar.is-dark .navbar-item {
+    color: #ffffff;
+}
+
+.library-app .navbar.is-dark a.navbar-item:hover {
+    background-color: #245777;
+    color: #ffffff;
+}
+
+.library-app main.container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.library-app .title {
+    color: #173f5f;
+    line-height: 1.25;
+}
+
+.library-app .subtitle {
+    color: #475569;
+}
+
+.library-app p,
+.library-app label,
+.library-app th,
+.library-app td {
+    color: #1e293b;
+}
+
+.library-app .box {
+    background-color: #ffffff;
+    border: 1px solid #d7e1eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(23, 63, 95, 0.08);
+    padding: 1.5rem;
+}
+
+.library-app a.box {
+    display: block;
+    color: #2563a6;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease,
+                transform 0.15s ease;
+}
+
+.library-app a.box:hover {
+    border-color: #2563a6;
+    box-shadow: 0 10px 28px rgba(23, 63, 95, 0.14);
+    transform: translateY(-2px);
+}
+
+.library-app .button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.library-app .button.is-link {
+    background-color: #2563a6;
+}
+
+.library-app .button.is-link:hover {
+    background-color: #173f5f;
+}
+
+.library-app .button.is-link.is-light {
+    background-color: #edf4fb;
+    border-color: #c9d9e8;
+    color: #174e83;
+}
+
+.library-app .button.is-link.is-light:hover {
+    background-color: #dceaf7;
+    border-color: #a9c5df;
+    color: #123b60;
+}
+
+.library-app .input,
+.library-app .textarea,
+.library-app .select select {
+    border-color: #d7e1eb;
+    border-radius: 8px;
+    color: #1e293b;
+}
+
+.library-app .input:focus,
+.library-app .textarea:focus,
+.library-app .select select:focus {
+    border-color: #2563a6;
+    box-shadow: 0 0 0 0.125em rgba(37, 99, 166, 0.18);
+}
+
+.library-app .table-container {
+    overflow-x: auto;
+}
+
+.library-app .table,
+.library-app .table tbody td {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+.library-app .table thead th {
+    background-color: #eaf1f7;
+    color: #173f5f;
+}
+
+.library-app .table td,
+.library-app .table th {
+    border-color: #d7e1eb;
+    vertical-align: middle;
+}
+
+.library-app .table.is-striped tbody tr:not(.is-selected):nth-child(even) td {
+    background-color: #f3f6fa;
+}
+
+.library-app .table.is-hoverable tbody tr:not(.is-selected):hover td {
+    background-color: #e5eff8;
+    color: #1e293b;
+}
+
+.library-app .notification {
+    border-radius: 8px;
+    white-space: normal;
+}
+
+.library-app .footer {
+    background-color: transparent;
+    color: #475569;
+}
+
+.library-app code {
+    overflow-wrap: anywhere;
+}
+
+.library-app .ticket-map {
+    width: 100%;
+    height: 360px;
+    border: 1px solid #d7e1eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .library-app main.container {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .library-app .box {
+        padding: 1.1rem;
+    }
+}
+
+.library-photo {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  margin: 20px auto 0;
+  border-radius: 12px;
+}
